@@ -1,0 +1,48 @@
+<?php
+
+namespace Convoy\Services\Servers;
+
+use Exception;
+use Convoy\Models\Server;
+use Convoy\Enums\Server\Status;
+use Convoy\Enums\Server\PowerAction;
+use Convoy\Enums\Server\SuspensionAction;
+use Convoy\Repositories\Proxmox\Server\ProxmoxPowerRepository;
+
+class ServerSuspensionService
+{
+    public function __construct(private ProxmoxPowerRepository $powerRepository)
+    {
+    }
+
+    public function toggle(Server $server, SuspensionAction $action = SuspensionAction::SUSPEND)
+    {
+        $isSuspending = $action === SuspensionAction::SUSPEND;
+
+        // Nothing needs to happen if we're suspending the server and it is already
+        // suspended in the database. Additionally, nothing needs to happen if the server
+        // is not suspended and we try to un-suspend the instance.
+        if ($isSuspending === $server->isSuspended()) {
+            return;
+        }
+
+        $server->update([
+            'status' => $isSuspending ? Status::SUSPENDED->value : null,
+        ]);
+
+        try {
+            $this->powerRepository->setServer($server)->send($isSuspending ? PowerAction::KILL : PowerAction::START);
+        } catch (Exception $exception) {
+            $server->update([
+                'status' => $isSuspending ? null : Status::SUSPENDED->value,
+            ]);
+
+            throw $exception;
+        }
+
+        app(\Convoy\Services\Notifications\NotificationMailer::class)->sendForServer(
+            $isSuspending ? 'server_suspended' : 'server_unsuspended',
+            $server,
+        );
+    }
+}
