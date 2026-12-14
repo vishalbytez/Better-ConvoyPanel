@@ -14,7 +14,7 @@ Nothing in this file grants you any rights to Convoy Panel itself. Those come on
 
 ## Part A: Better ConvoyPanel additional terms
 
-Copyright (c) 2026 the Better ConvoyPanel author (GitHub: [vishalbytez](https://github.com/vishalbytez)).
+Copyright (c) 2026 VishalBytez (GitHub: [vishalbytez](https://github.com/vishalbytez)), the Better ConvoyPanel author.
 
 In this part, "the Modifications" means the code, scripts, templates and documentation in this repository that the
 Better ConvoyPanel author wrote and that are not part of stock Convoy Panel.

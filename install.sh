@@ -2,6 +2,7 @@
 #
 # Convoy Extended - one-command installer
 # Adds extra features on top of a stock Convoy Panel v4.6.1 (Docker install).
+# Better ConvoyPanel by VishalBytez - https://github.com/vishalbytez/Better-ConvoyPanel
 #
 #   sudo bash install.sh                      # install into /var/www/convoy
 #   sudo bash install.sh --dir /path/to/panel # custom panel folder
@@ -148,6 +149,7 @@ finish_up
 cat <<EOF
 
 ${c_green}Convoy Extended installed.${c_off}
+  Better ConvoyPanel by VishalBytez - https://github.com/vishalbytez/Better-ConvoyPanel
 
   Next steps
   • Admin → Settings : set your company name, logo and (optionally) reCAPTCHA keys

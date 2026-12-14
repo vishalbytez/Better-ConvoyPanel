@@ -1,5 +1,7 @@
 # Better ConvoyPanel
 
+**Made by [VishalBytez](https://github.com/vishalbytez)**
+
 A feature pack for **[Convoy Panel](https://convoypanel.com) v4.6.1** (Docker install) that adds admin tools,
 customer self-service and reliability fixes.
 It installs with one command, backs everything up first, and can be undone.
@@ -31,6 +33,7 @@ sudo bash install.sh
 - [Uninstall / restore](#uninstall--restore)
 - [After installing](#after-installing)
 - [Notes](#notes)
+- [Credits](#credits)
 - [License](#license)
 
 ---
@@ -181,6 +184,14 @@ Convoy ignores them. To roll back the database as well, import the matching `dat
 - Always keep a backup before you update Convoy itself. A Convoy update may overwrite these files, so re-run the
   installer afterwards if the new version is supported.
 - This project is not affiliated with or endorsed by Performave or the Convoy Panel team.
+
+## Credits
+
+- **Better ConvoyPanel** was created and is maintained by **[VishalBytez](https://github.com/vishalbytez)**.
+- **[Convoy Panel](https://convoypanel.com)** is the panel this project extends, made by Performave.
+
+If you share, fork or build on this project, please keep this credit and link back to
+https://github.com/vishalbytez/Better-ConvoyPanel. Section A.1 of [LICENSE.md](LICENSE.md) requires it.
 
 ## License
 
